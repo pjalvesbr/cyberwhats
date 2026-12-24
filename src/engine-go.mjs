@@ -558,8 +558,11 @@ export class WhatsAppGo extends EventEmitter {
     // não sobrescreve: arquivo (2).pdf, arquivo (3).pdf...
     const ext = path.extname(name), stem = name.slice(0, name.length - ext.length);
     let out = path.join(dir, name);
-    for (let i = 2; fs.existsSync(out) && i < 1000; i++) out = path.join(dir, `${stem} (${i})${ext}`);
-    fs.writeFileSync(out, Buffer.from(r.data, 'base64'));
+    const bytes = Buffer.from(r.data, 'base64');
+    for (let i = 2; ; i++) { // 'wx' falha se o arquivo já existe: nunca sobrescreve, nem com dois downloads ao mesmo tempo
+      try { fs.writeFileSync(out, bytes, { flag: 'wx' }); break; }
+      catch (e) { if (e.code !== 'EEXIST' || i >= 1000) throw e; out = path.join(dir, `${stem} (${i})${ext}`); }
+    }
     // "Mark of the Web": o Windows trata o arquivo como baixado da internet (SmartScreen avisa)
     if (process.platform === 'win32') { try { fs.writeFileSync(out + ':Zone.Identifier', '[ZoneTransfer]\r\nZoneId=3\r\n'); } catch {} }
     e.localFile = out; this.dirty.add(jid);

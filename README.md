@@ -110,7 +110,7 @@ menu nicklist {
 
 ## Compilar
 
-Requer **Node.js 20+**. O motor `bin/cw-engine.exe` já vem compilado; para recompilá-lo, **Go 1.26+**.
+Requer **Node.js 22+**. O motor `bin/cw-engine.exe` já vem compilado; para recompilá-lo, **Go 1.26+**.
 
 ```
 npm install

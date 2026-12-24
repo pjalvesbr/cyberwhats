@@ -2,6 +2,12 @@
 
 O CyberWhats usa sempre 3.2.x.y, em homenagem ao CyberScript 3.2.
 
+## 3.2.0.8
+- Motor atualizado para a whatsmeow mais recente (22/12): versão nova do WhatsApp Web, mais tipos de mensagem reconhecidos (spoiler, figurinha com áudio, encaminhada de bot), correção no download de mídias sem criptografia e menos pedidos ao celular quando uma mensagem não decifra. Bibliotecas de criptografia, rede e websocket também atualizadas.
+- Baixar dois arquivos com o mesmo nome ao mesmo tempo não sobrescreve mais um deles.
+- **Segurança**: a busca de emoji e a ampliação de fotos e imagens não montam mais HTML com texto; o motor alternativo escapa os valores enviados à página (alertas do CodeQL).
+- **Segurança**: `tar`, `cross-spawn`, `minimatch` e `semver` atualizadas na ferramenta que gera o instalador (alertas do Dependabot; nenhuma delas vai dentro do app). Para gerar o instalador agora é preciso Node 22 ou mais novo.
+
 ## 3.2.0.7
 - **Apagar, editar e encaminhar mensagens**: botão direito na linha > **Encaminhar...**, **Editar...** (suas mensagens de texto, até 15 minutos) e **Apagar para todos** (as suas, ou de qualquer um se você for admin do grupo). Também pelos comandos `/apagar`, `/editar [novo texto]` e `/encaminhar`.
 - **Envio na hora**: a mensagem aparece em cinza com ⏳ assim que você aperta Enter e vira a linha normal quando o WhatsApp confirma; se falhar, fica marcada como não enviada.

@@ -95,7 +95,9 @@ export class WhatsAppEngine extends EventEmitter {
   async call(fn, ...args) {
     if (!this.win || this.win.isDestroyed()) throw new Error('Não conectado');
     if (!this.ready) throw new Error('O WhatsApp ainda está carregando');
-    const r = await this.exec(`(async () => { try { return { ok: true, v: await window.CW.${fn}(...${JSON.stringify(args)}) }; } catch (e) { return { ok: false, e: String((e && (e.message || e.text)) || e) }; } })()`);
+    // JSON dentro de código: escapa o que poderia fechar um <script> ou quebrar a linha
+    const json = JSON.stringify(args).replace(/[<>/\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+    const r = await this.exec(`(async () => { try { return { ok: true, v: await window.CW.${fn}(...${json}) }; } catch (e) { return { ok: false, e: String((e && (e.message || e.text)) || e) }; } })()`);
     if (!r?.ok) throw new Error(r?.e || 'erro desconhecido');
     return r.v;
   }

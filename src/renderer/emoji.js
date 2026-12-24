@@ -43,7 +43,11 @@ function open(input, anchor, onPick) {
   document.body.appendChild(el);
   const grid = el.querySelector('.egrid'), search = el.querySelector('.esearch');
   const show = (list, title) => {
-    grid.innerHTML = (title ? `<div class="etitle">${title}</div>` : '') + list.map((e) => `<span class="em" title="${e}">${e}</span>`).join('') || '<div class="etitle">Nada encontrado</div>';
+    // monta com textContent: o título traz o que foi digitado na busca
+    const mk = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
+    const nodes = list.map((e) => { const n = mk('span', 'em', e); n.title = e; return n; });
+    if (title) nodes.unshift(mk('div', 'etitle', title));
+    grid.replaceChildren(...(nodes.length ? nodes : [mk('div', 'etitle', 'Nada encontrado')]));
   };
   const showTab = (i) => { el.querySelectorAll('.etab').forEach((b) => b.classList.toggle('on', +b.dataset.i === i)); show(tabs[i].list, tabs[i].name); grid.scrollTop = 0; };
   showTab(0);

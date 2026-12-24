@@ -199,7 +199,7 @@ class Win {
     bw.append(this.buf);
     if (this.type === 'query') {
       this.photo = h('img', { class: 'pvtphoto hidden', title: 'Foto do contato (clique para ampliar)', draggable: 'false' });
-      this.photo.addEventListener('click', () => { if (this.photo.src) dialog({ title: 'Foto - ' + this.name, width: 460, body: `<img src="${this.photo.src}" style="display:block;width:420px;height:auto;margin:0 auto;border:1px solid #000">` }); });
+      this.photo.addEventListener('click', () => { if (this.photo.src) dialog({ title: 'Foto - ' + this.name, width: 460, body: h('img', { src: this.photo.src, style: 'display:block;width:420px;height:auto;margin:0 auto;border:1px solid #000' }) }); });
       bw.appendChild(this.photo);
       bw.classList.add('has-photo');
     }
@@ -375,7 +375,7 @@ class Win {
     const im = e.target.closest('.inmedia:not(.audio)');
     if (im && !window.getSelection()?.toString()) {
       const full = im.querySelector('img.mfull');
-      if (full && !im.classList.contains('video')) { dialog({ title: 'Mídia', width: Math.min(innerWidth - 60, Math.max(320, full.naturalWidth + 40)), body: `<img src="${full.src}" style="display:block;max-width:100%;max-height:${innerHeight - 180}px;margin:0 auto">`, buttons: [['Salvar como...', () => { saveMediaAs(this, im.dataset.chat, im.dataset.id); return KEEP; }], ['Abrir', () => api('wa:open', im.dataset.chat, im.dataset.id)], ['Fechar', null]] }); }
+      if (full && !im.classList.contains('video')) { dialog({ title: 'Mídia', width: Math.min(innerWidth - 60, Math.max(320, full.naturalWidth + 40)), body: h('img', { src: full.src, style: `display:block;max-width:100%;max-height:${innerHeight - 180}px;margin:0 auto` }), buttons: [['Salvar como...', () => { saveMediaAs(this, im.dataset.chat, im.dataset.id); return KEEP; }], ['Abrir', () => api('wa:open', im.dataset.chat, im.dataset.id)], ['Fechar', null]] }); }
       else api('wa:open', im.dataset.chat, im.dataset.id).catch((err) => this.add(T.err(friendlyError(err, 'abrir a mídia'))));
       return;
     }
